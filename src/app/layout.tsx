@@ -15,8 +15,24 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dont Speak Digital",
-  description: "We build brands that matter.",
+  title: {
+    default: "Dont Speak Digital | Web Design & Ecommerce Agency South Africa",
+    template: "%s | Dont Speak Digital"
+  },
+  description: "Dont Speak Digital - We build brands that matter. Expert web design, ecommerce development, and digital scaling for South African brands.",
+  metadataBase: new URL('https://www.dontspeakdigital.co.za'),
+  openGraph: {
+    title: "Dont Speak Digital | Web Design & Ecommerce Agency South Africa",
+    description: "Launch, grow, and scale your brand online with our expert web design and ecommerce services.",
+    url: 'https://www.dontspeakdigital.co.za',
+    siteName: 'Dont Speak Digital',
+    locale: 'en_ZA',
+    type: 'website',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  }
 };
 
 export default function RootLayout({
