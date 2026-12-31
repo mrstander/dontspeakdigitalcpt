@@ -1,0 +1,101 @@
+/* Homepage scroll scenes. Scene.tsx sets --p from 0 to 1 as each section scrolls past. */
+.scene { --p: 0; position: relative; }
+.stage { position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: hidden; }
+
+/* 1. Through the speech bubble, into the stockroom */
+.portal { height: 370svh; --z: clamp(0, var(--p) / 0.48, 1); --f: clamp(0, (var(--p) - 0.46) / 0.12, 1); }
+.portal-view, .portal-view > *, .portal-world, .portal-frame { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.portal-world { transform: scale(calc(1.02 + var(--p) * 0.55)); transform-origin: 50% 53%; will-change: transform; }
+.portal-dim { background: linear-gradient(rgb(12 11 10 / 0.6), rgb(12 11 10 / 0.8)); opacity: calc(1 - var(--z) * 2.2); }
+.portal-frame { transform: scale(calc(1 + var(--z) * var(--z) * var(--z) * 9)); transform-origin: 50% 47.5%; opacity: calc((1 - var(--z)) * 12); will-change: transform; }
+/* Keeps the hero text readable where it crosses the gold ring */
+.portal-shade { background: radial-gradient(60% 55% at 0% 100%, rgb(12 11 10 / 0.75), transparent); opacity: calc(1 - var(--z) * 2.4); }
+.portal-flood { background: var(--color-ink); opacity: calc(var(--f) * 0.93); }
+
+.portal-copy { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; padding-block: 7.5rem 2.75rem; opacity: calc(1 - var(--z) * 2.4); }
+.portal-a, .portal-b { font-weight: 600; font-size: clamp(2.35rem, 5.7vw, 6.4rem); line-height: 0.98; letter-spacing: -0.05em; text-wrap: balance; text-shadow: 0 0 0.35em rgb(12 11 10 / 0.6); }
+.portal-a { max-width: 8.5em; transform: translateX(calc(var(--z) * -30vw)); }
+.portal-b { grid-area: 2 / 2; justify-self: end; align-self: end; max-width: 7.6em; text-align: right; transform: translateX(calc(var(--z) * 30vw)); }
+.portal-c { grid-area: 2 / 1; align-self: end; }
+.portal-inside { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: calc((var(--p) - 0.52) * 14); }
+.lit { opacity: clamp(0.22, (var(--p) - 0.6 - var(--i) * 0.27) * 22, 1); }
+
+@media (max-width: 767px), (max-aspect-ratio: 4/5) {
+  .portal-copy { grid-template-columns: 1fr; grid-template-rows: 1fr auto auto; gap: 1.5rem; padding-block: 6rem 1.75rem; }
+  .portal-shade { background: linear-gradient(transparent 48%, rgb(12 11 10 / 0.88) 70%); }
+  .portal-b { grid-area: 2 / 1; }
+  .portal-c { grid-area: 3 / 1; }
+  .portal-dim { background: linear-gradient(rgb(12 11 10 / 0.5) 30%, rgb(12 11 10 / 0.95) 75%); }
+}
+
+/* 2. The parcel rises through the type, then comes apart */
+.order { height: 480svh; background: var(--color-gold-soft); --r: clamp(0, var(--p) / 0.26, 1); --e: clamp(0, (var(--p) - 0.34) / 0.3, 1); --end: clamp(0, (var(--p) - 0.78) / 0.08, 1); --s: min(52svh, 37rem); --gap: 7.6svh; }
+.order-title { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: clamp(3rem, 9vw, 10rem); line-height: 1; letter-spacing: -0.06em; opacity: calc(1 - (var(--p) - 0.27) * 11); }
+.order-parcel { position: absolute; left: 50%; top: 50%; height: var(--s); aspect-ratio: 12 / 13; transform: translate(-50%, calc(-52% + (1 - var(--r)) * 105svh)) scale(calc(1.35 - var(--e) * 0.35)) rotate(calc((1 - var(--r)) * -8deg)); will-change: transform; }
+.order-slice { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateY(calc(var(--n) * var(--gap) * var(--e))); }
+.order-label { position: absolute; left: 91%; transform: translateY(calc(-50% + var(--n) * var(--gap) * var(--e))); display: flex; align-items: center; gap: 0.75rem; white-space: nowrap; font-size: 1.125rem; opacity: calc((var(--p) - 0.52 - var(--k) * 0.03) * 18); }
+.order-label::before { content: ""; width: clamp(1rem, 4vw, 4.5rem); height: 1px; background: currentColor; }
+.order-label dd { font-weight: 700; font-size: 1.5rem; letter-spacing: -0.03em; }
+.order-left { color: var(--color-bronze); font-weight: 700; }
+.order-left dd { font-size: calc(1.5rem + var(--end) * 1.75rem); }
+.order-note { position: absolute; left: max(1.25rem, calc(50% - 38.75rem)); top: 50%; width: min(19rem, 23vw); transform: translateY(-50%); opacity: calc((var(--p) - 0.42) * 12); }
+
+@media (max-width: 1023px) {
+  .order { --s: min(43svh, 84vw); --gap: 6.2svh; }
+  .order-title { flex-direction: column; justify-content: center; align-items: flex-start; gap: 34svh; font-size: clamp(3.4rem, 17vw, 8rem); }
+  .order-title span:last-child { align-self: flex-end; }
+  .order-parcel { left: calc(50% - 25vw * var(--e)); top: calc(50% + 8svh * var(--e)); }
+  .order-label { gap: 0.5rem; font-size: 0.95rem; }
+  .order-label::before { width: 0.75rem; }
+  .order-label { flex-wrap: nowrap; }
+  .order-label dt { max-width: 5rem; white-space: normal; line-height: 1.1; }
+  .order-label dd { font-size: 1.15rem; }
+  .order-left dd { font-size: calc(1.15rem + var(--end) * 0.6rem); }
+  .order-note { left: 1.25rem; right: 1.25rem; top: 1.75rem; width: auto; transform: none; }
+}
+
+/* 3. Service rows fill with gold on hover and focus */
+.service-row { position: relative; isolation: isolate; transition: color 0.3s; }
+.service-row::before { content: ""; position: absolute; inset: 0 -1.5rem; z-index: -1; border-radius: 1.25rem; background: var(--color-gold); transform: scaleY(0); transform-origin: bottom; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (hover: hover) {
+  .service-row:hover::before { transform: none; }
+  .service-row:hover, .service-row:hover * { color: var(--color-ink); }
+}
+.service-row:focus-within::before { transform: none; }
+.service-row:focus-within, .service-row:focus-within * { color: var(--color-ink); }
+
+/* 4. Howzit */
+.howzit { font-weight: 700; font-size: min(25vw, 24rem); line-height: 0.95; letter-spacing: -0.07em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .portal-frame { animation: settle 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @supports (animation-timeline: view()) {
+    .drift { animation: drift linear both; animation-timeline: view(); }
+    .float-in { animation: float-in linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+  }
+}
+@keyframes settle { from { scale: 1.08; } }
+@keyframes drift { from { translate: 0 14%; } to { translate: 0 -6%; } }
+@keyframes float-in { from { translate: 0 70%; rotate: 14deg; } }
+
+/* Static version: every scene in its readable state, with no pinning. Also used on very short screens, such as phones held sideways. */
+@media (prefers-reduced-motion: reduce), (scripting: none), (max-height: 540px) {
+  .portal, .order { height: auto; }
+  .stage { position: relative; }
+  .portal .stage { height: auto; overflow: clip; }
+  .portal-view { height: max(100svh, 34rem); overflow: hidden; }
+  .portal-copy { position: relative; min-height: max(100svh, 34rem); }
+  .portal-inside { position: relative; inset: auto; padding-block: 5rem; opacity: 1; }
+  .lit { opacity: 1; }
+  .order { --p: 0.9; --s: min(28rem, 84vw); --gap: 3.75rem; padding-top: 5rem; }
+  .order .stage { height: max(50rem, 100svh); }
+  .order-title { inset: 0 0 auto; height: auto; flex-direction: row; gap: 1rem; justify-content: center; font-size: clamp(1.9rem, 6vw, 5rem); white-space: nowrap; opacity: 1; }
+  .order-title span:last-child { align-self: auto; }
+  .order-parcel { margin-top: 3.5rem; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 1023px), (scripting: none) and (max-width: 1023px), (max-height: 540px) and (max-width: 1023px) {
+  .order-note { top: 4.75rem; }
+  .order { --s: min(25rem, 84vw); }
+  .order .stage { height: 55rem; }
+  .order-parcel { top: 58%; margin-top: 0; }
+}

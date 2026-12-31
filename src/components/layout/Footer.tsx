@@ -1,44 +1,37 @@
-import Link from 'next/link';
-import Image from 'next/image';
+import Image from "next/image";
+import Link from "next/link";
+import { nav, site } from "@/content/site";
+import { services } from "@/content/services";
+
+const link = "inline-block py-1.5 hover:text-white hover:underline underline-offset-4";
 
 export function Footer() {
-    return (
-        <footer className="bg-secondary py-12 border-t border-muted">
-            <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
-                <div className="col-span-1 md:col-span-2">
-                    <Link href="/" className="flex items-center mx-auto">
-                        <Image
-                            src="/images/dsd.png"
-                            alt="Dont Speak Digital"
-                            width={120}
-                            height={45}
-                            priority
-                        />
-                    </Link>
-                    <p className="mt-4 text-gray-400 max-w-sm">
-                        We specialize in web design, ecommerce, and product uploading — partnering with small brands to launch online and scale with purpose.
-                    </p>
-                </div>
-
-                <div>
-                    <h3 className="font-bold text-lg mb-6 text-white">Services</h3>
-                    <ul className="space-y-4 text-gray-400">
-                        <li><Link href="/contact" className="hover:text-primary transition-colors">Web Design</Link></li>
-                        <li><Link href="/contact" className="hover:text-primary transition-colors">Ecommerce</Link></li>
-                        <li><Link href="/contact" className="hover:text-primary transition-colors">Product Uploading</Link></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3 className="font-bold text-lg mb-6 text-white">Connect</h3>
-                    <ul className="space-y-4 text-gray-400">
-                        <li><Link href="/contact" className="hover:text-primary transition-colors">Contact Us</Link></li>
-                    </ul>
-                </div>
-            </div>
-            <div className="container mx-auto px-6 mt-12 pt-8 border-t border-muted text-center text-gray-500 text-sm">
-                © {new Date().getFullYear()} Dont Speak Digital. All rights reserved.
-            </div>
-        </footer>
-    );
+  return (
+    <footer className="bg-ink pb-10 text-fog">
+      <div className="wrap grid gap-12 border-t border-white/15 pt-14 md:grid-cols-2 lg:grid-cols-[1.5fr_.7fr_1.2fr_1.2fr]">
+        <div>
+          <Image src="/images/dsd.png" alt="Don’t Speak Digital" width={430} height={290} sizes="130px" className="h-[88px] w-auto" />
+          <p className="mt-6 max-w-xs">{site.tagline}</p>
+        </div>
+        <nav aria-label="Footer">
+          <h2 className="mb-3 font-semibold text-white">Pages</h2>
+          <ul>{nav.map((n) => <li key={n.href}><Link className={link} href={n.href}>{n.label}</Link></li>)}</ul>
+        </nav>
+        <nav aria-label="Services">
+          <h2 className="mb-3 font-semibold text-white">Services</h2>
+          <ul>{services.map((s) => <li key={s.slug}><Link className={link} href={`/services#${s.slug}`}>{s.name}</Link></li>)}</ul>
+        </nav>
+        <div>
+          <h2 className="mb-3 font-semibold text-white">Get in touch</h2>
+          <a className={`${link} break-all`} href={`mailto:${site.email}`}>{site.email}</a><br />
+          <a className={link} href={site.phoneHref}>{site.phone}</a>
+          <p className="py-1.5">{site.hours}</p>
+        </div>
+      </div>
+      <div className="wrap mt-14 flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-white/15 pt-6 text-sm">
+        <p>© {new Date().getFullYear()} {site.name}, South Africa</p>
+        <div className="flex gap-6"><Link className={link} href="/privacy">Privacy policy</Link><Link className={link} href="/terms">Website terms</Link></div>
+      </div>
+    </footer>
+  );
 }

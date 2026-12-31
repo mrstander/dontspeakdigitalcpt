@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
-:root {
-  --background: #050505;
-  --foreground: #fafafa;
-  --primary: #D4AF37;
-  --secondary: #121212;
-  --muted: #2a2a2a;
+/* Design tokens. Change a value here and it updates everywhere. */
+@theme {
+  --color-gold: #d4af37; /* company colour: use with ink text, or on ink */
+  --color-gold-bright: #e6c65a;
+  --color-gold-soft: #f5ebc8;
+  --color-bronze: #755800; /* gold for small text on light backgrounds */
+  --color-ink: #0c0b0a;
+  --color-ink-2: #262421;
+  --color-paper: #f6f4ef;
+  --color-line: #dcd8ce;
+  --color-muted: #59564f;
+  --color-fog: #c2bdb1;
+  --color-error: #b3131d;
+
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+
+  --text-display: clamp(2.35rem, 1.4rem + 3.7vw, 4.5rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(1.9rem, 1.35rem + 2.1vw, 3.1rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.03em;
+  --text-lead: clamp(1.075rem, 1rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  --radius-card: 1.5rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
-  --color-muted: var(--muted);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@layer base {
+  html { scroll-padding-top: 6rem; }
+  body { @apply bg-paper text-ink font-sans antialiased; overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; font-weight: 700; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
+@utility wrap { width: min(100% - 2.5rem, 77.5rem); margin-inline: auto; }
+@utility band { padding-block: clamp(4rem, 2.5rem + 6vw, 8rem); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  .rise { animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .pop { animation: pop 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+
+  /* Scroll reveals need no JavaScript. Older browsers simply show the content. */
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  }
 }
+@keyframes rise { from { transform: translateY(28px); } }
+@keyframes pop { from { transform: scale(0.94) translateY(8px); } }

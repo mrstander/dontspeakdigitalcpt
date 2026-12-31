@@ -1,55 +1,40 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Manrope } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/layout/Navbar";
+import { site } from "@/content/site";
+import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { JsonLd } from "@/components/ui/JsonLd";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+export const metadata: Metadata = { metadataBase: new URL(site.url), title: site.name, description: site.description };
+export const viewport: Viewport = { themeColor: "#0c0b0a" };
 
-export const metadata: Metadata = {
-  title: {
-    default: "Dont Speak Digital | Web Design & Ecommerce Agency South Africa",
-    template: "%s | Dont Speak Digital"
-  },
-  description: "Dont Speak Digital - We build brands that matter. Expert web design, ecommerce development, and digital scaling for South African brands.",
-  metadataBase: new URL('https://www.dontspeakdigital.co.za'),
-  openGraph: {
-    title: "Dont Speak Digital | Web Design & Ecommerce Agency South Africa",
-    description: "Launch, grow, and scale your brand online with our expert web design and ecommerce services.",
-    url: 'https://www.dontspeakdigital.co.za',
-    siteName: 'Dont Speak Digital',
-    locale: 'en_ZA',
-    type: 'website',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  }
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground min-h-screen flex flex-col`}
-      >
-        <Navbar />
-        <main className="flex-grow pt-20">
-          {children}
-        </main>
+    <html lang="en-ZA" className={manrope.variable} data-scroll-behavior="smooth">
+      <body>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-semibold focus:text-ink">Skip to content</a>
+        <Header />
+        <main id="main" tabIndex={-1} className="outline-none">{children}</main>
         <Footer />
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "ProfessionalService",
+            "@id": `${site.url}/#business`,
+            name: site.name,
+            url: site.url,
+            logo: `${site.url}/images/dsd.png`,
+            image: `${site.url}/opengraph-image`,
+            description: site.description,
+            email: site.email,
+            telephone: site.phoneHref.replace("tel:", ""),
+            areaServed: { "@type": "Country", name: "South Africa" },
+            founder: { "@type": "Person", name: site.founder },
+          }}
+        />
       </body>
     </html>
   );
