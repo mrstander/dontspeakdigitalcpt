@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 
 export const metadata = pageMeta({
   title: "Services: eCommerce Consulting, Websites & Reporting",
-  description: "eCommerce strategy, website development, fractional eCommerce management, Power BI reporting, optimisation and automation for South African businesses.",
+  description: "eCommerce strategy, website development, fractional eCommerce management, reporting, optimisation and email marketing for South African businesses.",
   path: "/services",
 });
 

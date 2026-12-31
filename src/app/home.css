@@ -16,8 +16,10 @@
 .portal-a, .portal-b { font-weight: 600; font-size: clamp(2.35rem, 5.7vw, 6.4rem); line-height: 0.98; letter-spacing: -0.05em; text-wrap: balance; text-shadow: 0 0 0.35em rgb(12 11 10 / 0.6); }
 .portal-a { max-width: 8.5em; transform: translateX(calc(var(--z) * -30vw)); }
 .portal-b { grid-area: 2 / 2; justify-self: end; align-self: end; max-width: 7.6em; text-align: right; transform: translateX(calc(var(--z) * 30vw)); }
-.portal-c { grid-area: 2 / 1; align-self: end; }
-.portal-inside { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: calc((var(--p) - 0.52) * 14); }
+/* Once the opening text has faded out, --gone becomes 1 and clips the buttons so nobody can click what they can't see. */
+.portal-c { grid-area: 2 / 1; align-self: end; --gone: clamp(0, (var(--z) * 2.4 - 1) * 1000, 1); clip-path: inset(-1rem -1rem calc(-1rem + var(--gone) * (100% + 2rem)) -1rem); }
+/* Lies over the hero buttons while invisible, so it must let clicks through. */
+.portal-inside { pointer-events: none; position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: calc((var(--p) - 0.52) * 14); }
 .lit { opacity: clamp(0.22, (var(--p) - 0.6 - var(--i) * 0.27) * 22, 1); }
 
 @media (max-width: 767px), (max-aspect-ratio: 4/5) {

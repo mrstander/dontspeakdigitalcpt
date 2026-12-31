@@ -290,7 +290,7 @@ export const articles: Article[] = [
     excerpt: "Useful first jobs for AI in an online store, the ones to keep away from it, and a simple way to test whether it saves you time.",
     status: "published",
     date: "2026-12-31",
-    service: "automation",
+    service: "ecommerce-management",
     related: ["product-descriptions-that-sell", "sales-vs-profitability-in-ecommerce", "ecommerce-seo-basics-south-africa"],
     body: [
       { p: "You’ve probably been told that AI will either run your store or put it out of business. For a small team, the practical version is much less dramatic. Think of it as a quick assistant that writes well, never gets bored and sometimes states things that aren’t true." },

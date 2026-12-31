@@ -1,4 +1,4 @@
-import { Compass, LayoutTemplate, Store, ChartNoAxesColumn, MousePointerClick, Workflow, Tags, type LucideIcon } from "lucide-react";
+import { Compass, LayoutTemplate, Store, ChartNoAxesColumn, MousePointerClick, Mail, Tags, type LucideIcon } from "lucide-react";
 
 export type Service = {
   slug: string;
@@ -52,7 +52,7 @@ export const services: Service[] = [
     headline: "See what sold, and what you actually made on it.",
     description:
       "Revenue is only the start of the story. We build reports that connect sales, gross profit and stock, so your weekly meeting is about decisions instead of whose spreadsheet is right.",
-    deliverables: ["Power BI dashboards", "Shopify reporting", "Sales analysis", "Gross profit reporting", "Inventory reporting", "Performance insights", "Automated reporting solutions"],
+    deliverables: ["Shopify reporting", "Sales analysis", "Gross profit reporting", "Inventory reporting", "Performance insights", "Automated reporting solutions"],
     benefits: ["A shared set of numbers for the whole team", "Earlier warning on slow stock and thin margins", "Less time spent building the same report by hand"],
     cta: "Improve your reporting",
   },
@@ -68,15 +68,15 @@ export const services: Service[] = [
     cta: "Request a site review",
   },
   {
-    slug: "automation",
-    name: "Digital Solutions & Automation",
-    icon: Workflow,
-    headline: "Stop doing the same job twice.",
+    slug: "email-marketing",
+    name: "Email Marketing",
+    icon: Mail,
+    headline: "Give customers a good reason to come back.",
     description:
-      "Copying orders, chasing stock files and rebuilding reports all cost time. We map how work moves through your business, then simplify it, using automation and AI only where they earn their place.",
-    deliverables: ["Workflow automation", "AI-assisted reporting", "eCommerce process improvements", "System integration coordination", "Operational efficiency improvements"],
-    benefits: ["Fewer manual steps and copying errors", "Systems and suppliers working from one brief", "A person still checking what matters"],
-    cta: "Find what to automate",
+      "You’ve already done the hard work of earning a customer’s attention. We help you stay in touch with emails that are useful, well timed and sent only to people who agreed to hear from you.",
+    deliverables: ["Email marketing strategy", "Campaign planning and calendars", "Newsletter design and copywriting", "Welcome and post-purchase emails", "Abandoned cart reminders", "Customer list segmentation", "Klaviyo setup and management", "Email performance reporting"],
+    benefits: ["A way to reach customers without paying for every click", "Messages that match what people actually bought", "Results measured in orders, not only opens"],
+    cta: "Plan your emails",
   },
 ];
 
@@ -87,5 +87,5 @@ export const homeServices = [
   { name: "eCommerce Management", icon: Store, slug: "ecommerce-management", text: "Experienced hands on your store each week, without a full-time hire." },
   { name: "Digital Merchandising", icon: Tags, slug: "ecommerce-management", text: "The right products, presented well, in the places customers look." },
   { name: "Reporting & Analytics", icon: ChartNoAxesColumn, slug: "reporting", text: "Sales, profit and stock in one clear view your team can trust." },
-  { name: "Digital Solutions & Automation", icon: Workflow, slug: "automation", text: "Less copying and pasting. More time for work that needs a person." },
+  { name: "Email Marketing", icon: Mail, slug: "email-marketing", text: "Useful, well-timed emails that bring customers back, sent to people who asked for them." },
 ];
