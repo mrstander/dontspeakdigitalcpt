@@ -23,7 +23,7 @@ export function OrderScene() {
       <div className="order-parcel">
         {[...slices].reverse().map((s) => {
           const n = slices.indexOf(s);
-          return <Image key={s.id} src={`/images/scenes/slice-${s.id}.webp`} alt="" width={1200} height={1300} loading="eager" fetchPriority="low" sizes="(max-width: 767px) 80vw, 50vh" className="order-slice" style={{ "--n": n - 2.5 } as React.CSSProperties} />;
+          return <Image key={s.id} src={`/images/scenes/box-${s.id}.webp`} alt="" width={1200} height={1300} loading="eager" fetchPriority="low" sizes="(max-width: 767px) 80vw, 50vh" className="order-slice" style={{ "--n": n - 2.5 } as React.CSSProperties} />;
         })}
         <dl>
           {slices.map((s, n) => (

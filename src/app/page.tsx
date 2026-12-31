@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import "./home.css";
-import { experience, experienceNote } from "@/content/site";
 import { homeServices } from "@/content/services";
 import { pageMeta } from "@/lib/seo";
 import { Button } from "@/components/ui/Button";
@@ -74,29 +73,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band">
-        <div className="wrap">
-          <div className="grid gap-8 lg:grid-cols-2 lg:items-end">
-            <h2 className="text-title">Built on real experience</h2>
-            <p className="text-lead text-muted">Don’t Speak Digital was founded by Gavin Stander, who started out building websites and went on to manage eCommerce for established retail brands. That covers the platform, the promotions, the stock and the monthly numbers.</p>
-          </div>
-          <h3 className="mt-16 text-lg">Where Gavin has worked</h3>
-          <ul className="mt-4 border-t-2 border-ink">
-            {experience.map((e) => (
-              <li key={e.company} className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-b border-line py-6 md:py-8">
-                <span className="reveal text-[clamp(2.1rem,7vw,6.25rem)] leading-none font-semibold tracking-[-0.055em]">{e.company}</span>
-                <span className="text-muted">{e.role}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-6">
-            <p className="max-w-2xl text-muted">{experienceNote}</p>
-            <Button href="/about#founder">Meet the Founder</Button>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="who" className="pb-20 md:pb-32">
+      <section aria-labelledby="who" className="band">
         <div className="wrap">
           <h2 id="who" className="text-title">Who we help</h2>
           <div className="mt-10 grid gap-4 lg:grid-cols-2">

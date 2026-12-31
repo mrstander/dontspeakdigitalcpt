@@ -3,36 +3,26 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { visibleCaseStudies, type Project } from "@/content/work";
 
-export function ProjectCard({ project, wide = false }: { project: Project; wide?: boolean }) {
-  const hasCaseStudy = visibleCaseStudies.includes(project);
+/** One project: a screenshot, its name and a short description. The whole card opens the live site. */
+export function ProjectCard({ project, eager = false }: { project: Project; eager?: boolean }) {
   return (
-    <article className={`reveal flex flex-col ${wide ? "md:col-span-2" : ""}`}>
-      <div className={`relative overflow-hidden rounded-card bg-ink ${wide ? "aspect-[16/10] md:aspect-[2/1]" : "aspect-[16/10]"}`}>
-        {project.image ? (
-          <Image src={project.image} alt={`Homepage of the ${project.title} website`} fill sizes={wide ? "(min-width: 1280px) 1240px, 100vw" : "(min-width: 768px) 50vw, 100vw"} className="object-cover object-top" />
-        ) : (
-          <div aria-hidden className="flex h-full items-end bg-gold p-8 text-title font-bold text-ink">{project.title}</div>
-        )}
-      </div>
-      <div className="mt-5 flex flex-wrap items-start justify-between gap-x-8 gap-y-3">
-        <div className="max-w-md">
-          <h3 className="text-2xl tracking-tight">{project.title}</h3>
-          <p className="mt-1 font-semibold text-bronze">{project.type}</p>
-          <p className="mt-2 text-muted">{project.description}</p>
+    <article>
+      <div className="group relative">
+        <div className="overflow-hidden rounded-2xl border border-line bg-white">
+          <Image src={project.image!} alt="" width={1440} height={900} sizes="(min-width: 1280px) 600px, (min-width: 768px) 48vw, 92vw" loading={eager ? "eager" : "lazy"} className="w-full transition-transform duration-500 motion-safe:group-hover:scale-[1.02]" />
         </div>
-        <div className="flex flex-wrap gap-x-6 font-semibold">
-          {project.url && (
-            <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 underline underline-offset-4 hover:text-bronze">
-              Visit site<span className="sr-only">: {project.title} (opens in a new tab)</span> <ArrowUpRight aria-hidden size={18} />
+        <h2 className="mt-5 text-2xl font-semibold tracking-[-0.03em] md:text-3xl">
+          {project.url ? (
+            <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 underline-offset-4 after:absolute after:inset-0 after:rounded-2xl group-hover:underline">
+              {project.title}<span className="sr-only"> (opens in a new tab)</span> <ArrowUpRight aria-hidden size={22} className="text-bronze" />
             </a>
-          )}
-          {hasCaseStudy && (
-            <Link href={`/our-work/${project.slug}`} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-bronze">
-              Case study<span className="sr-only"> for {project.title}</span>{project.status === "draft" && <>&nbsp;(draft)</>}
-            </Link>
-          )}
-        </div>
+          ) : project.title}
+        </h2>
+        <p className="mt-2 max-w-md text-muted">{project.description}</p>
       </div>
+      {visibleCaseStudies.includes(project) && (
+        <Link href={`/our-work/${project.slug}`} className="mt-2 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Read the case study<span className="sr-only"> for {project.title}</span></Link>
+      )}
     </article>
   );
 }

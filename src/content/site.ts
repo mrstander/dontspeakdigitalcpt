@@ -1,6 +1,6 @@
 /**
  * Business details used across the whole site.
- * Anything set to null shows as a clearly labelled placeholder until you fill it in.
+ * Anything set to null is left out of the site until you fill it in.
  */
 export const site = {
   name: "Don’t Speak Digital",
@@ -20,13 +20,12 @@ export const site = {
   legalName: null as string | null,
   registrationNumber: null as string | null,
   informationOfficer: null as string | null,
-  founderPhoto: null as string | null, // e.g. "/images/gavin-stander.jpg"
+  founderPhoto: "/images/gavin-stander.jpg" as string | null,
 
   /**
-   * Shows draft articles and case studies, labelled as drafts and hidden from search engines.
-   * Set to false at launch to hide anything still marked "draft".
+   * Drafts are hidden from the public site. Set to true while working locally to preview them.
    */
-  showDrafts: true,
+  showDrafts: false,
 };
 
 export const nav = [

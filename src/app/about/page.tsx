@@ -63,15 +63,27 @@ export default function About() {
             </div>
           </div>
 
-          <h3 className="mt-20 text-2xl tracking-tight md:text-3xl">Lessons from that experience</h3>
-          <div className="mt-8 grid gap-4 lg:grid-cols-3">
-            {experience.map((e) => (
-              <div key={e.company} className="reveal flex flex-col rounded-card bg-white p-7 md:p-8">
-                <p className="text-xl leading-snug font-bold tracking-tight">{e.lesson}</p>
-                <p className="mt-auto pt-8 text-muted"><strong className="text-ink">{e.role}</strong><br />{e.company}</p>
-              </div>
-            ))}
+        </div>
+      </section>
+
+      <section id="experience" className="band bg-white">
+        <div className="wrap">
+          <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-20">
+            <h2 className="text-title">Built on real experience</h2>
+            <p className="text-lead text-muted">Before advising other businesses, Gavin worked inside established retail brands. That covers the platform, the promotions, the stock and the monthly numbers.</p>
           </div>
+          <h3 className="mt-14 text-lg">Where Gavin has worked</h3>
+          <ul className="mt-4 border-t-2 border-ink">
+            {experience.map((e) => (
+              <li key={e.company} className="grid gap-x-12 gap-y-4 border-b border-line py-8 md:py-10 lg:grid-cols-[1.7fr_1fr] lg:items-center">
+                <span className="reveal text-[clamp(2.1rem,6vw,5.25rem)] leading-none font-semibold tracking-[-0.055em]">{e.company}</span>
+                <div>
+                  <p className="font-semibold text-bronze">{e.role}</p>
+                  <p className="mt-1.5 text-lead">{e.lesson}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
           <p className="mt-6 max-w-3xl text-muted">{experienceNote}</p>
           <h3 className="mt-14 text-xl">Tools Gavin has worked with</h3>
           <ul className="mt-4 flex flex-wrap gap-2">{tools.map((t) => <li key={t} className="rounded-full border border-ink/25 px-4 py-1.5 font-medium">{t}</li>)}</ul>

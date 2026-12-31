@@ -29,7 +29,7 @@ npm run build
 
 **Publish a case study:** replace the `null` fields with client-approved facts, then set `status: "published"`. Put images (1440 x 900) in `public/images/work/`. Leave `results` out unless they are verified.
 
-Drafts are labelled, hidden from search engines and left out of the sitemap. To hide them completely, set `showDrafts: false` in `src/content/site.ts`.
+Drafts are hidden from the public site. To preview them on your own computer, set `showDrafts: true` in `src/content/site.ts`, and set it back before pushing.
 
 **The parcel scene:** each slice is drawn to scale for the amounts in `src/components/home/OrderScene.tsx`. If you change an amount, the artwork needs to be redrawn to match.
 
@@ -40,11 +40,9 @@ Drafts are labelled, hidden from search engines and left out of the sitemap. To 
 - [ ] Confirm the public email address receives mail
 - [ ] Set up the contact form (below) and send a real test enquiry
 - [ ] Add the registered business name, registration number and Information Officer
-- [ ] Have the privacy policy and website terms reviewed, then remove the draft note in `src/components/ui/Legal.tsx`
-- [ ] Add a founder photo
-- [ ] Review budget ranges, service promises and article drafts
+- [ ] Have the privacy policy and website terms reviewed by a legal professional
+- [ ] Review budget ranges, service promises and articles
 - [ ] Get client approval for project names and screenshots
-- [ ] Set `showDrafts: false`, or publish the drafts
 
 ## Contact form
 
