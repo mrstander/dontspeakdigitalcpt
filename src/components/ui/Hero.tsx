@@ -38,7 +38,7 @@ export function Hero() {
                     className="flex flex-col sm:flex-row items-center justify-center gap-4"
                 >
                     <Link href="/contact" className="px-2 py-2 bg-primary text-secondary rounded-sm  hover:bg-white transition-all transform hover:scale-105 flex items-center gap-2">
-                        Start Your Project <ArrowRight size={14} />
+                        Contact Us <ArrowRight size={14} />
                     </Link>
                     <Link href="/portfolio" className="px-2 py-2 border border-muted text-foreground rounded-sm hover:bg-muted transition-all bg-secondary/50 backdrop-blur-sm">
                         View Our Work
